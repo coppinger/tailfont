@@ -14,7 +14,8 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Tailwind Type Scale Generator",
-  description: "Visually design a complete Tailwind type scale and export it as config or AI prompt",
+  description:
+    "Visually design a complete Tailwind type scale and export it as config or AI prompt",
 };
 
 export default function RootLayout({
@@ -23,7 +24,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en" className="dark" suppressHydrationWarning>
+      <head>
+        <link
+          href="https://fonts.googleapis.com/css2?family=Instrument+Serif&display=swap"
+          rel="stylesheet"
+        />
+      </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >

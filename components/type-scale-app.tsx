@@ -35,9 +35,9 @@ export function TypeScaleApp() {
     [baseSize, ratio, snapTo4px, stepOverrides]
   );
 
-  const configSnippet = useMemo(
-    () => generateConfig(computedScale, selectedFont.family),
-    [computedScale, selectedFont.family]
+  const themeSnippet = useMemo(
+    () => generateConfig(computedScale, selectedFont.family, selectedFont.category),
+    [computedScale, selectedFont.family, selectedFont.category]
   );
 
   const promptText = useMemo(
@@ -46,8 +46,10 @@ export function TypeScaleApp() {
   );
 
   return (
-    <div className="grid h-screen grid-rows-[1fr_auto] grid-cols-[380px_1fr] overflow-hidden">
-      <div className="row-start-1 col-start-1 overflow-y-auto border-r border-zinc-800 bg-zinc-900">
+    <div className="grid h-screen grid-rows-[1fr_auto] grid-cols-[380px_1fr] overflow-hidden bg-[var(--surface-0)]">
+      {/* Controls — left panel */}
+      <div className="animate-fade-in-up row-start-1 col-start-1 overflow-y-auto border-r border-[var(--border)] bg-[var(--surface-1)]"
+           style={{ animationDelay: "0ms" }}>
         <ControlsPanel
           selectedFont={selectedFont}
           onFontChange={setSelectedFont}
@@ -62,7 +64,10 @@ export function TypeScaleApp() {
           computedScale={computedScale}
         />
       </div>
-      <div className="row-start-1 col-start-2 overflow-y-auto">
+
+      {/* Preview — right panel */}
+      <div className="animate-fade-in-up row-start-1 col-start-2 overflow-y-auto dot-grid"
+           style={{ animationDelay: "80ms" }}>
         <PreviewPanel
           computedScale={computedScale}
           fontFamily={selectedFont.family}
@@ -70,9 +75,12 @@ export function TypeScaleApp() {
           onPreviewTabChange={setPreviewTab}
         />
       </div>
-      <div className="row-start-2 col-span-2 border-t border-zinc-800">
+
+      {/* Output — bottom panel */}
+      <div className="animate-fade-in-up row-start-2 col-span-2 border-t border-[var(--border)] bg-[var(--surface-1)]"
+           style={{ animationDelay: "160ms" }}>
         <OutputPanel
-          configSnippet={configSnippet}
+          themeSnippet={themeSnippet}
           promptText={promptText}
           outputTab={outputTab}
           onOutputTabChange={setOutputTab}

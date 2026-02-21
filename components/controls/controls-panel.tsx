@@ -1,7 +1,6 @@
 "use client";
 
 import type { GoogleFont, RatioKey, StepOverrides, ComputedStep } from "@/lib/types";
-import { Separator } from "@/components/ui/separator";
 import { FontSelector } from "./font-selector";
 import { FontPreview } from "./font-preview";
 import { ScaleControls } from "./scale-controls";
@@ -35,29 +34,71 @@ export function ControlsPanel({
   computedScale,
 }: ControlsPanelProps) {
   return (
-    <div className="flex flex-col gap-6 p-6">
-      <div>
-        <h1 className="text-lg font-semibold text-zinc-100">Type Scale Generator</h1>
-        <p className="text-sm text-zinc-400">Design your Tailwind type system</p>
+    <div className="flex flex-col">
+      {/* Header / brand */}
+      <div className="px-6 pt-6 pb-5 border-b border-[var(--border)]">
+        <div className="flex items-baseline gap-2">
+          <h1
+            className="text-2xl tracking-tight text-[var(--foreground)]"
+            style={{ fontFamily: "'Instrument Serif', serif" }}
+          >
+            Type Scale
+          </h1>
+          <span className="text-[10px] font-mono uppercase tracking-[0.15em] text-[var(--amber-dim)]">
+            Generator
+          </span>
+        </div>
+        <p className="mt-1 text-xs text-[var(--muted-foreground)]">
+          Design your Tailwind type system
+        </p>
       </div>
-      <Separator className="bg-zinc-800" />
-      <FontSelector selectedFont={selectedFont} onFontChange={onFontChange} />
-      <FontPreview fontFamily={selectedFont.family} />
-      <Separator className="bg-zinc-800" />
-      <ScaleControls
-        baseSize={baseSize}
-        onBaseSizeChange={onBaseSizeChange}
-        ratioKey={ratioKey}
-        onRatioKeyChange={onRatioKeyChange}
-        snapTo4px={snapTo4px}
-        onSnapTo4pxChange={onSnapTo4pxChange}
-      />
-      <Separator className="bg-zinc-800" />
-      <StepTuner
-        stepOverrides={stepOverrides}
-        onStepOverridesChange={onStepOverridesChange}
-        computedScale={computedScale}
-      />
+
+      {/* Section: Font */}
+      <div className="px-6 py-5 border-b border-[var(--border)]">
+        <SectionLabel>Typeface</SectionLabel>
+        <div className="mt-3 flex flex-col gap-4">
+          <FontSelector selectedFont={selectedFont} onFontChange={onFontChange} />
+          <FontPreview fontFamily={selectedFont.family} />
+        </div>
+      </div>
+
+      {/* Section: Scale */}
+      <div className="px-6 py-5 border-b border-[var(--border)]">
+        <SectionLabel>Scale</SectionLabel>
+        <div className="mt-3">
+          <ScaleControls
+            baseSize={baseSize}
+            onBaseSizeChange={onBaseSizeChange}
+            ratioKey={ratioKey}
+            onRatioKeyChange={onRatioKeyChange}
+            snapTo4px={snapTo4px}
+            onSnapTo4pxChange={onSnapTo4pxChange}
+          />
+        </div>
+      </div>
+
+      {/* Section: Per-step */}
+      <div className="px-6 py-5">
+        <SectionLabel>Per-Step Tuning</SectionLabel>
+        <div className="mt-3">
+          <StepTuner
+            stepOverrides={stepOverrides}
+            onStepOverridesChange={onStepOverridesChange}
+            computedScale={computedScale}
+          />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function SectionLabel({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="flex items-center gap-3">
+      <span className="text-[10px] font-mono uppercase tracking-[0.15em] text-[var(--muted-foreground)]">
+        {children}
+      </span>
+      <div className="flex-1 h-px bg-[var(--border)]" />
     </div>
   );
 }

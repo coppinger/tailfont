@@ -11,19 +11,21 @@ function getStep(scale: ComputedStep[], name: string) {
   return scale.find((s) => s.name === name)!;
 }
 
-function TypeStyle({
+function T({
   step,
   fontFamily,
   children,
   className = "",
+  as: Tag = "span",
 }: {
   step: ComputedStep;
   fontFamily: string;
   children: React.ReactNode;
   className?: string;
+  as?: "span" | "p" | "h1" | "h2" | "h3";
 }) {
   return (
-    <span
+    <Tag
       className={className}
       style={{
         fontFamily,
@@ -34,7 +36,7 @@ function TypeStyle({
       }}
     >
       {children}
-    </span>
+    </Tag>
   );
 }
 
@@ -49,81 +51,75 @@ export function MockupPreview({ computedScale, fontFamily }: MockupPreviewProps)
   const displaySm = getStep(computedScale, "display-sm");
 
   return (
-    <div className="flex flex-col gap-8">
+    <div className="flex flex-col gap-6 rounded-xl border border-[var(--border)] bg-[var(--surface-1)] overflow-hidden shadow-lg shadow-black/20">
       {/* Nav */}
-      <div className="flex items-center justify-between rounded-lg border border-zinc-800 bg-zinc-900/50 px-6 py-3">
-        <TypeStyle step={subheading} fontFamily={fontFamily} className="text-zinc-100">
+      <div className="flex items-center justify-between px-6 py-3 border-b border-[var(--border)] bg-[var(--surface-1)]">
+        <T step={subheading} fontFamily={fontFamily} className="text-[var(--foreground)]">
           Acme Inc
-        </TypeStyle>
-        <div className="flex gap-6">
-          <TypeStyle step={bodySm} fontFamily={fontFamily} className="text-zinc-400">
-            Features
-          </TypeStyle>
-          <TypeStyle step={bodySm} fontFamily={fontFamily} className="text-zinc-400">
-            Pricing
-          </TypeStyle>
-          <TypeStyle step={bodySm} fontFamily={fontFamily} className="text-zinc-400">
-            About
-          </TypeStyle>
-          <TypeStyle step={bodySm} fontFamily={fontFamily} className="text-orange-500">
+        </T>
+        <div className="flex items-center gap-5">
+          {["Features", "Pricing", "About"].map((item) => (
+            <T key={item} step={bodySm} fontFamily={fontFamily} className="text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors cursor-default">
+              {item}
+            </T>
+          ))}
+          <T step={bodySm} fontFamily={fontFamily} className="text-[var(--amber)] cursor-default">
             Sign Up
-          </TypeStyle>
+          </T>
         </div>
       </div>
 
       {/* Hero */}
-      <div className="flex flex-col items-center gap-4 py-12 text-center">
-        <TypeStyle step={caption} fontFamily={fontFamily} className="text-orange-500 uppercase tracking-widest">
-          Introducing v2.0
-        </TypeStyle>
-        <TypeStyle step={displaySm} fontFamily={fontFamily} className="text-zinc-100 max-w-lg block">
-          Build faster with intelligent tools
-        </TypeStyle>
-        <TypeStyle step={body} fontFamily={fontFamily} className="text-zinc-400 max-w-md block">
-          The all-in-one platform that helps teams ship better products with less effort and more confidence.
-        </TypeStyle>
+      <div className="flex flex-col items-center gap-4 px-8 py-12 text-center relative">
+        {/* Subtle radial glow */}
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-64 bg-[var(--amber-glow)] rounded-full blur-3xl opacity-40" />
+        <div className="relative">
+          <T step={caption} fontFamily={fontFamily} className="text-[var(--amber)] uppercase tracking-[0.2em] block">
+            Introducing v2.0
+          </T>
+          <T step={displaySm} fontFamily={fontFamily} className="text-[var(--foreground)] block mt-4 max-w-lg" as="h1">
+            Build faster with intelligent tools
+          </T>
+          <T step={body} fontFamily={fontFamily} className="text-[var(--muted-foreground)] block mt-4 max-w-md" as="p">
+            The all-in-one platform that helps teams ship better products with less effort and more confidence.
+          </T>
+        </div>
       </div>
 
       {/* Cards */}
-      <div className="grid grid-cols-2 gap-4">
-        <div className="rounded-lg border border-zinc-800 bg-zinc-900/50 p-6">
-          <TypeStyle step={headingSm} fontFamily={fontFamily} className="text-zinc-100 block mb-2">
-            Analytics Dashboard
-          </TypeStyle>
-          <TypeStyle step={bodySm} fontFamily={fontFamily} className="text-zinc-400 block mb-4">
-            Real-time metrics and insights for your entire team. Track performance, identify bottlenecks.
-          </TypeStyle>
-          <TypeStyle step={footnote} fontFamily={fontFamily} className="text-orange-500">
-            Learn more →
-          </TypeStyle>
-        </div>
-        <div className="rounded-lg border border-zinc-800 bg-zinc-900/50 p-6">
-          <TypeStyle step={headingSm} fontFamily={fontFamily} className="text-zinc-100 block mb-2">
-            Team Collaboration
-          </TypeStyle>
-          <TypeStyle step={bodySm} fontFamily={fontFamily} className="text-zinc-400 block mb-4">
-            Work together seamlessly with built-in chat, comments, and shared workspaces for every project.
-          </TypeStyle>
-          <TypeStyle step={footnote} fontFamily={fontFamily} className="text-orange-500">
-            Learn more →
-          </TypeStyle>
-        </div>
+      <div className="grid grid-cols-2 gap-4 px-6">
+        {[
+          { title: "Analytics Dashboard", desc: "Real-time metrics and insights for your entire team. Track performance and identify bottlenecks." },
+          { title: "Team Collaboration", desc: "Work together seamlessly with built-in chat, comments, and shared workspaces for every project." },
+        ].map((card) => (
+          <div key={card.title} className="rounded-lg border border-[var(--border)] bg-[var(--surface-0)] p-5 group/card hover:border-[var(--amber)]/20 transition-colors">
+            <T step={headingSm} fontFamily={fontFamily} className="text-[var(--foreground)] block mb-2" as="h3">
+              {card.title}
+            </T>
+            <T step={bodySm} fontFamily={fontFamily} className="text-[var(--muted-foreground)] block mb-3" as="p">
+              {card.desc}
+            </T>
+            <T step={footnote} fontFamily={fontFamily} className="text-[var(--amber)] group-hover/card:translate-x-1 inline-block transition-transform">
+              Learn more →
+            </T>
+          </div>
+        ))}
       </div>
 
       {/* Stats */}
-      <div className="grid grid-cols-3 gap-4 text-center">
+      <div className="grid grid-cols-3 gap-px bg-[var(--border)] mx-6 rounded-lg overflow-hidden mb-6">
         {[
           { value: "10k+", label: "Active Users" },
           { value: "99.9%", label: "Uptime" },
-          { value: "4.9★", label: "Rating" },
+          { value: "4.9/5", label: "Rating" },
         ].map((stat) => (
-          <div key={stat.label} className="rounded-lg border border-zinc-800 bg-zinc-900/50 p-4">
-            <TypeStyle step={heading} fontFamily={fontFamily} className="text-zinc-100 block">
+          <div key={stat.label} className="bg-[var(--surface-0)] p-5 text-center">
+            <T step={heading} fontFamily={fontFamily} className="text-[var(--foreground)] block">
               {stat.value}
-            </TypeStyle>
-            <TypeStyle step={footnote} fontFamily={fontFamily} className="text-zinc-500 block">
+            </T>
+            <T step={footnote} fontFamily={fontFamily} className="text-[var(--muted-foreground)] block mt-1">
               {stat.label}
-            </TypeStyle>
+            </T>
           </div>
         ))}
       </div>

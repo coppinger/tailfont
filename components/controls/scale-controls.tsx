@@ -30,12 +30,17 @@ export function ScaleControls({
   snapTo4px,
   onSnapTo4pxChange,
 }: ScaleControlsProps) {
+  const activeRatio = RATIO_PRESETS.find((r) => r.key === ratioKey);
+
   return (
     <div className="flex flex-col gap-5">
+      {/* Base size */}
       <div className="flex flex-col gap-3">
         <div className="flex items-center justify-between">
-          <Label className="text-zinc-300">Base Size</Label>
-          <span className="text-sm font-mono text-orange-500">{baseSize}px</span>
+          <Label className="text-xs text-[var(--muted-foreground)]">Base Size</Label>
+          <span className="text-xs font-mono text-[var(--amber)] tabular-nums">
+            {baseSize}px
+          </span>
         </div>
         <Slider
           value={[baseSize]}
@@ -47,24 +52,40 @@ export function ScaleControls({
         />
       </div>
 
+      {/* Ratio */}
       <div className="flex flex-col gap-2">
-        <Label className="text-zinc-300">Modular Ratio</Label>
+        <div className="flex items-center justify-between">
+          <Label className="text-xs text-[var(--muted-foreground)]">Modular Ratio</Label>
+          {activeRatio && (
+            <span className="text-xs font-mono text-[var(--amber)] tabular-nums">
+              {activeRatio.value}
+            </span>
+          )}
+        </div>
         <Select value={ratioKey} onValueChange={(v) => onRatioKeyChange(v as RatioKey)}>
-          <SelectTrigger className="bg-zinc-800 border-zinc-700 text-zinc-100">
+          <SelectTrigger className="bg-[var(--surface-0)] border-[var(--border)] text-[var(--foreground)] h-9 text-sm">
             <SelectValue />
           </SelectTrigger>
-          <SelectContent className="bg-zinc-900 border-zinc-700">
+          <SelectContent className="bg-[var(--surface-1)] border-[var(--border)]">
             {RATIO_PRESETS.map((r) => (
-              <SelectItem key={r.key} value={r.key} className="text-zinc-200">
-                {r.label} ({r.value})
+              <SelectItem
+                key={r.key}
+                value={r.key}
+                className="text-[var(--foreground)] text-sm"
+              >
+                <span>{r.label}</span>
+                <span className="ml-2 font-mono text-[var(--muted-foreground)]">
+                  {r.value}
+                </span>
               </SelectItem>
             ))}
           </SelectContent>
         </Select>
       </div>
 
-      <div className="flex items-center justify-between">
-        <Label htmlFor="snap" className="text-zinc-300">
+      {/* Snap */}
+      <div className="flex items-center justify-between rounded-lg bg-[var(--surface-0)] px-3 py-2.5">
+        <Label htmlFor="snap" className="text-xs text-[var(--muted-foreground)] cursor-pointer">
           Snap to 4px grid
         </Label>
         <Switch

@@ -19,7 +19,6 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
-import { Label } from "@/components/ui/label";
 
 interface FontSelectorProps {
   selectedFont: GoogleFont;
@@ -43,101 +42,69 @@ export function FontSelector({ selectedFont, onFontChange }: FontSelectorProps) 
     document.head.appendChild(link);
   }, [open, previewLoaded]);
 
+  const renderGroup = (label: string, fonts: GoogleFont[]) => (
+    <CommandGroup heading={label}>
+      {fonts.map((font) => (
+        <CommandItem
+          key={font.family}
+          value={font.family}
+          onSelect={() => {
+            onFontChange(font);
+            setOpen(false);
+          }}
+          className="text-[var(--foreground)] data-[selected=true]:bg-[var(--surface-2)]"
+        >
+          <Check
+            className={cn(
+              "mr-2 h-3.5 w-3.5 text-[var(--amber)]",
+              selectedFont.family === font.family ? "opacity-100" : "opacity-0"
+            )}
+          />
+          <span className="truncate" style={{ fontFamily: font.family }}>
+            {font.family}
+          </span>
+          <span className="ml-auto text-[10px] font-mono text-[var(--muted-foreground)]">
+            {font.weights.length}w
+          </span>
+        </CommandItem>
+      ))}
+    </CommandGroup>
+  );
+
   return (
-    <div className="flex flex-col gap-2">
-      <Label className="text-zinc-300">Font Family</Label>
-      <Popover open={open} onOpenChange={setOpen}>
-        <PopoverTrigger asChild>
-          <Button
-            variant="outline"
-            role="combobox"
-            aria-expanded={open}
-            className="w-full justify-between bg-zinc-800 border-zinc-700 hover:bg-zinc-700 text-zinc-100"
-          >
-            <span style={{ fontFamily: selectedFont.family }}>
-              {selectedFont.family}
-            </span>
-            <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
-          </Button>
-        </PopoverTrigger>
-        <PopoverContent className="w-[340px] p-0 bg-zinc-900 border-zinc-700" align="start">
-          <Command className="bg-zinc-900">
-            <CommandInput placeholder="Search fonts..." className="text-zinc-100" />
-            <CommandList>
-              <CommandEmpty>No font found.</CommandEmpty>
-              <CommandGroup heading="Sans Serif">
-                {sansFonts.map((font) => (
-                  <CommandItem
-                    key={font.family}
-                    value={font.family}
-                    onSelect={() => {
-                      onFontChange(font);
-                      setOpen(false);
-                    }}
-                    className="text-zinc-200"
-                  >
-                    <Check
-                      className={cn(
-                        "mr-2 h-4 w-4",
-                        selectedFont.family === font.family
-                          ? "opacity-100"
-                          : "opacity-0"
-                      )}
-                    />
-                    <span style={{ fontFamily: font.family }}>{font.family}</span>
-                  </CommandItem>
-                ))}
-              </CommandGroup>
-              <CommandGroup heading="Serif">
-                {serifFonts.map((font) => (
-                  <CommandItem
-                    key={font.family}
-                    value={font.family}
-                    onSelect={() => {
-                      onFontChange(font);
-                      setOpen(false);
-                    }}
-                    className="text-zinc-200"
-                  >
-                    <Check
-                      className={cn(
-                        "mr-2 h-4 w-4",
-                        selectedFont.family === font.family
-                          ? "opacity-100"
-                          : "opacity-0"
-                      )}
-                    />
-                    <span style={{ fontFamily: font.family }}>{font.family}</span>
-                  </CommandItem>
-                ))}
-              </CommandGroup>
-              <CommandGroup heading="Mono">
-                {monoFonts.map((font) => (
-                  <CommandItem
-                    key={font.family}
-                    value={font.family}
-                    onSelect={() => {
-                      onFontChange(font);
-                      setOpen(false);
-                    }}
-                    className="text-zinc-200"
-                  >
-                    <Check
-                      className={cn(
-                        "mr-2 h-4 w-4",
-                        selectedFont.family === font.family
-                          ? "opacity-100"
-                          : "opacity-0"
-                      )}
-                    />
-                    <span style={{ fontFamily: font.family }}>{font.family}</span>
-                  </CommandItem>
-                ))}
-              </CommandGroup>
-            </CommandList>
-          </Command>
-        </PopoverContent>
-      </Popover>
-    </div>
+    <Popover open={open} onOpenChange={setOpen}>
+      <PopoverTrigger asChild>
+        <Button
+          variant="outline"
+          role="combobox"
+          aria-expanded={open}
+          className="w-full justify-between bg-[var(--surface-0)] border-[var(--border)] hover:bg-[var(--surface-2)] text-[var(--foreground)] h-10"
+        >
+          <span className="truncate" style={{ fontFamily: selectedFont.family }}>
+            {selectedFont.family}
+          </span>
+          <ChevronsUpDown className="ml-2 h-3.5 w-3.5 shrink-0 text-[var(--muted-foreground)]" />
+        </Button>
+      </PopoverTrigger>
+      <PopoverContent
+        className="w-[340px] p-0 bg-[var(--surface-1)] border-[var(--border)]"
+        align="start"
+      >
+        <Command className="bg-transparent">
+          <CommandInput
+            placeholder="Search fonts..."
+            className="text-[var(--foreground)]"
+          />
+          <CommandList className="max-h-64">
+            <CommandEmpty className="text-[var(--muted-foreground)]">
+              No font found.
+            </CommandEmpty>
+            {renderGroup("Sans Serif", sansFonts)}
+            {renderGroup("Serif", serifFonts)}
+            {renderGroup("Mono", monoFonts)}
+          </CommandList>
+        </Command>
+      </PopoverContent>
+    </Popover>
   );
 }

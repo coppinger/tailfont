@@ -22,8 +22,8 @@ export function generatePrompt(
     .join("\n");
 
   const configSection = configAdded
-    ? `The tailwind.config.js has already been updated with the custom fontSize scale below. Use the standard Tailwind text-{size} classes (e.g. text-xs, text-sm, text-base, text-lg, text-xl, text-2xl, etc.) — they map to the custom scale values.`
-    : `IMPORTANT: Before using this type scale, add the accompanying tailwind.config.js snippet to your project. The text-{size} classes below refer to the custom scale values defined in that config.`;
+    ? `The @theme block in your CSS has already been updated with the custom fontSize scale below. Use the standard Tailwind text-{size} classes (e.g. text-xs, text-sm, text-base, text-lg, text-xl, text-2xl, etc.) — they map to the custom scale values.`
+    : `IMPORTANT: Before using this type scale, add the accompanying @theme block to your CSS. The text-{size} classes below refer to the custom scale values defined in that theme block.`;
 
   return `# Type Scale System
 

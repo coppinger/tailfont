@@ -8,7 +8,7 @@ import { ConfigOutput } from "./config-output";
 import { PromptOutput } from "./prompt-output";
 
 interface OutputPanelProps {
-  configSnippet: string;
+  themeSnippet: string;
   promptText: string;
   outputTab: string;
   onOutputTabChange: (tab: string) => void;
@@ -17,7 +17,7 @@ interface OutputPanelProps {
 }
 
 export function OutputPanel({
-  configSnippet,
+  themeSnippet,
   promptText,
   outputTab,
   onOutputTabChange,
@@ -27,53 +27,56 @@ export function OutputPanel({
   const [copied, setCopied] = useState(false);
 
   const handleCopy = useCallback(() => {
-    const text = outputTab === "config" ? configSnippet : promptText;
+    const text = outputTab === "config" ? themeSnippet : promptText;
     navigator.clipboard.writeText(text).then(() => {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     });
-  }, [outputTab, configSnippet, promptText]);
+  }, [outputTab, themeSnippet, promptText]);
 
   return (
-    <div className="bg-zinc-900">
-      <Tabs value={outputTab} onValueChange={onOutputTabChange}>
-        <div className="flex items-center justify-between px-6 py-3 border-b border-zinc-800">
-          <TabsList className="bg-zinc-800/50">
-            <TabsTrigger value="config">Config</TabsTrigger>
-            <TabsTrigger value="prompt">Prompt</TabsTrigger>
+    <Tabs value={outputTab} onValueChange={onOutputTabChange}>
+      <div className="flex items-center justify-between px-6 py-2.5 border-b border-[var(--border)]">
+        <div className="flex items-center gap-4">
+          <span className="text-[10px] font-mono uppercase tracking-[0.15em] text-[var(--muted-foreground)]">
+            Output
+          </span>
+          <TabsList className="bg-[var(--surface-2)] h-8">
+            <TabsTrigger value="config" className="text-xs h-6 px-3">Theme</TabsTrigger>
+            <TabsTrigger value="prompt" className="text-xs h-6 px-3">Prompt</TabsTrigger>
           </TabsList>
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={handleCopy}
-            className="gap-2 border-zinc-700 bg-zinc-800 hover:bg-zinc-700"
-          >
-            {copied ? (
-              <>
-                <Check className="h-4 w-4 text-green-400" />
-                <span className="text-green-400">Copied</span>
-              </>
-            ) : (
-              <>
-                <Copy className="h-4 w-4" />
-                Copy
-              </>
-            )}
-          </Button>
         </div>
-        <div className="max-h-80 overflow-y-auto p-6">
-          <TabsContent value="config" className="mt-0">
-            <ConfigOutput configSnippet={configSnippet} />
-          </TabsContent>
-          <TabsContent value="prompt" className="mt-0">
-            <PromptOutput
-              promptText={promptText}
-              configAdded={configAdded}
-              onConfigAddedChange={onConfigAddedChange}
-            />
-          </TabsContent>
-        </div>
-      </Tabs>
-    </div>
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={handleCopy}
+          className="gap-2 border-[var(--border)] bg-[var(--surface-0)] hover:bg-[var(--surface-2)] h-8 text-xs transition-all"
+        >
+          {copied ? (
+            <>
+              <Check className="h-3.5 w-3.5 text-emerald-400" />
+              <span className="text-emerald-400">Copied</span>
+            </>
+          ) : (
+            <>
+              <Copy className="h-3.5 w-3.5" />
+              Copy
+            </>
+          )}
+        </Button>
+      </div>
+      <div className="max-h-72 overflow-y-auto px-6 py-4">
+        <TabsContent value="config" className="mt-0">
+          <ConfigOutput themeSnippet={themeSnippet} />
+        </TabsContent>
+        <TabsContent value="prompt" className="mt-0">
+          <PromptOutput
+            promptText={promptText}
+            configAdded={configAdded}
+            onConfigAddedChange={onConfigAddedChange}
+          />
+        </TabsContent>
+      </div>
+    </Tabs>
   );
 }

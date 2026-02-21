@@ -16,18 +16,21 @@ export function PromptOutput({
 }: PromptOutputProps) {
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-3 rounded-lg bg-[var(--surface-0)] px-3 py-2.5 border border-[var(--border)]">
         <Switch
           id="config-added"
           checked={configAdded}
           onCheckedChange={onConfigAddedChange}
         />
-        <Label htmlFor="config-added" className="text-sm text-zinc-400">
+        <Label
+          htmlFor="config-added"
+          className="text-xs text-[var(--muted-foreground)] cursor-pointer"
+        >
           Config already added to project
         </Label>
       </div>
-      <pre className="rounded-lg bg-zinc-950 p-4 overflow-x-auto">
-        <span className="text-sm font-mono text-zinc-300 whitespace-pre">
+      <pre className="rounded-lg bg-[var(--surface-0)] p-4 overflow-x-auto border border-[var(--border)]">
+        <span className="text-[13px] font-mono text-[var(--foreground)]/80 whitespace-pre leading-relaxed">
           {promptText}
         </span>
       </pre>
