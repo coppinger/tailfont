@@ -30,7 +30,7 @@ export function PromptOutput({
         </Label>
       </div>
       <pre className="rounded-lg bg-[var(--surface-0)] p-4 overflow-x-auto border border-[var(--border)]">
-        <span className="text-[13px] font-mono text-[var(--foreground)]/80 whitespace-pre leading-relaxed">
+        <span className="text-[13px] font-mono text-[var(--foreground)]/80 whitespace-pre-wrap leading-relaxed">
           {promptText}
         </span>
       </pre>

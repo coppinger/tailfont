@@ -1,7 +1,9 @@
 "use client";
 
 import type { ComputedStep } from "@/lib/types";
+import { Code } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Button } from "@/components/ui/button";
 import { StackPreview } from "./stack-preview";
 import { MockupPreview } from "./mockup-preview";
 import { LandingPreview } from "./landing-preview";
@@ -11,6 +13,7 @@ interface PreviewPanelProps {
   fontFamily: string;
   previewTab: string;
   onPreviewTabChange: (tab: string) => void;
+  onExportClick: () => void;
 }
 
 export function PreviewPanel({
@@ -18,6 +21,7 @@ export function PreviewPanel({
   fontFamily,
   previewTab,
   onPreviewTabChange,
+  onExportClick,
 }: PreviewPanelProps) {
   return (
     <div className="flex h-full flex-col">
@@ -30,11 +34,22 @@ export function PreviewPanel({
           <span className="text-[10px] font-mono uppercase tracking-[0.15em] text-[var(--muted-foreground)]">
             Preview
           </span>
-          <TabsList className="bg-[var(--surface-2)] h-8">
-            <TabsTrigger value="stack" className="text-xs h-6 px-3">Stack</TabsTrigger>
-            <TabsTrigger value="mockup" className="text-xs h-6 px-3">Mockup</TabsTrigger>
-            <TabsTrigger value="landing" className="text-xs h-6 px-3">Landing</TabsTrigger>
-          </TabsList>
+          <div className="flex items-center gap-2">
+            <TabsList className="bg-[var(--surface-2)] h-8">
+              <TabsTrigger value="stack" className="text-xs h-6 px-3">Stack</TabsTrigger>
+              <TabsTrigger value="mockup" className="text-xs h-6 px-3">Mockup</TabsTrigger>
+              <TabsTrigger value="landing" className="text-xs h-6 px-3">Landing</TabsTrigger>
+            </TabsList>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={onExportClick}
+              className="gap-1.5 border-[var(--border)] bg-[var(--surface-0)] hover:bg-[var(--surface-2)] hover:text-amber-400 h-8 text-xs transition-all"
+            >
+              <Code className="h-3.5 w-3.5" />
+              Export
+            </Button>
+          </div>
         </div>
         <div className="flex-1 overflow-y-auto p-6">
           <TabsContent value="stack" className="mt-0">

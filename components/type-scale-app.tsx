@@ -11,6 +11,7 @@ import { useGoogleFont } from "@/hooks/use-google-font";
 import { ControlsPanel } from "@/components/controls/controls-panel";
 import { PreviewPanel } from "@/components/preview/preview-panel";
 import { OutputPanel } from "@/components/output/output-panel";
+import { Dialog } from "@/components/ui/dialog";
 
 export function TypeScaleApp() {
   const [selectedFont, setSelectedFont] = useState(GOOGLE_FONTS[0]);
@@ -22,6 +23,7 @@ export function TypeScaleApp() {
   const [previewTab, setPreviewTab] = useState("stack");
   const [outputTab, setOutputTab] = useState("config");
   const [configAdded, setConfigAdded] = useState(false);
+  const [exportOpen, setExportOpen] = useState(false);
 
   useGoogleFont(selectedFont.family, selectedFont.weights);
 
@@ -46,7 +48,7 @@ export function TypeScaleApp() {
   );
 
   return (
-    <div className="grid h-screen grid-rows-[1fr_auto] grid-cols-[380px_1fr] overflow-hidden bg-[var(--surface-0)]">
+    <div className="grid h-screen grid-rows-[1fr] grid-cols-[380px_1fr] overflow-hidden bg-[var(--surface-0)]">
       {/* Controls — left panel */}
       <div className="animate-fade-in-up row-start-1 col-start-1 overflow-y-auto border-r border-[var(--border)] bg-[var(--surface-1)]"
            style={{ animationDelay: "0ms" }}>
@@ -73,12 +75,12 @@ export function TypeScaleApp() {
           fontFamily={selectedFont.family}
           previewTab={previewTab}
           onPreviewTabChange={setPreviewTab}
+          onExportClick={() => setExportOpen(true)}
         />
       </div>
 
-      {/* Output — bottom panel */}
-      <div className="animate-fade-in-up row-start-2 col-span-2 border-t border-[var(--border)] bg-[var(--surface-1)]"
-           style={{ animationDelay: "160ms" }}>
+      {/* Export dialog */}
+      <Dialog open={exportOpen} onOpenChange={setExportOpen}>
         <OutputPanel
           themeSnippet={themeSnippet}
           promptText={promptText}
@@ -87,7 +89,7 @@ export function TypeScaleApp() {
           configAdded={configAdded}
           onConfigAddedChange={setConfigAdded}
         />
-      </div>
+      </Dialog>
     </div>
   );
 }
