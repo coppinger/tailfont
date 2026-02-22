@@ -1,13 +1,14 @@
 "use client";
 
-import type { ComputedStep } from "@/lib/types";
+import type { ComputedStep, FontFamilies } from "@/lib/types";
+import { getFontRoleForStep } from "@/lib/constants";
 
 interface StackPreviewProps {
   computedScale: ComputedStep[];
-  fontFamily: string;
+  fontFamilies: FontFamilies;
 }
 
-export function StackPreview({ computedScale, fontFamily }: StackPreviewProps) {
+export function StackPreview({ computedScale, fontFamilies }: StackPreviewProps) {
   const reversed = [...computedScale].reverse();
   const maxPx = Math.max(...computedScale.map((s) => s.sizePx));
 
@@ -15,6 +16,7 @@ export function StackPreview({ computedScale, fontFamily }: StackPreviewProps) {
     <div className="flex flex-col">
       {reversed.map((step, i) => {
         const barWidth = (step.sizePx / maxPx) * 100;
+        const fontFamily = fontFamilies[getFontRoleForStep(step.name)];
 
         return (
           <div

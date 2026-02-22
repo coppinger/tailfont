@@ -1,6 +1,6 @@
 "use client";
 
-import type { ComputedStep } from "@/lib/types";
+import type { ComputedStep, FontFamilies } from "@/lib/types";
 import { Code } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
@@ -10,7 +10,7 @@ import { LandingPreview } from "./landing-preview";
 
 interface PreviewPanelProps {
   computedScale: ComputedStep[];
-  fontFamily: string;
+  fontFamilies: FontFamilies;
   previewTab: string;
   onPreviewTabChange: (tab: string) => void;
   onExportClick: () => void;
@@ -18,7 +18,7 @@ interface PreviewPanelProps {
 
 export function PreviewPanel({
   computedScale,
-  fontFamily,
+  fontFamilies,
   previewTab,
   onPreviewTabChange,
   onExportClick,
@@ -51,15 +51,15 @@ export function PreviewPanel({
             </Button>
           </div>
         </div>
-        <div className="flex-1 overflow-y-auto p-6">
+        <div className="flex-1 overflow-y-auto p-6 max-w-7xl mx-auto w-full">
           <TabsContent value="stack" className="mt-0">
-            <StackPreview computedScale={computedScale} fontFamily={fontFamily} />
+            <StackPreview computedScale={computedScale} fontFamilies={fontFamilies} />
           </TabsContent>
           <TabsContent value="mockup" className="mt-0">
-            <MockupPreview computedScale={computedScale} fontFamily={fontFamily} />
+            <MockupPreview computedScale={computedScale} fontFamilies={fontFamilies} />
           </TabsContent>
           <TabsContent value="landing" className="mt-0">
-            <LandingPreview computedScale={computedScale} fontFamily={fontFamily} />
+            <LandingPreview computedScale={computedScale} fontFamilies={fontFamilies} />
           </TabsContent>
         </div>
       </Tabs>

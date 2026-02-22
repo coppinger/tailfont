@@ -1,28 +1,15 @@
-import type { ComputedStep, FontCategory } from "./types";
-
-const FALLBACKS: Record<FontCategory, string> = {
-  "sans-serif": "ui-sans-serif, system-ui, sans-serif",
-  serif: "ui-serif, Georgia, serif",
-  mono: "ui-monospace, SFMono-Regular, monospace",
-};
-
-const CATEGORY_TOKEN: Record<FontCategory, string> = {
-  "sans-serif": "sans",
-  serif: "serif",
-  mono: "mono",
-};
+import type { ComputedStep, FontSelection } from "./types";
+import { buildFontFamilyCSS } from "./fonts";
 
 export function generateConfig(
   steps: ComputedStep[],
-  fontFamily: string,
-  fontCategory: FontCategory
+  fonts: FontSelection
 ): string {
-  const token = CATEGORY_TOKEN[fontCategory];
-  const fallbacks = FALLBACKS[fontCategory];
-
   const lines: string[] = [];
   lines.push("@theme {");
-  lines.push(`  --font-${token}: "${fontFamily}", ${fallbacks};`);
+  lines.push(`  --font-body: ${buildFontFamilyCSS(fonts.body)};`);
+  lines.push(`  --font-heading: ${buildFontFamilyCSS(fonts.heading)};`);
+  lines.push(`  --font-mono: ${buildFontFamilyCSS(fonts.mono)};`);
 
   for (const s of steps) {
     lines.push("");

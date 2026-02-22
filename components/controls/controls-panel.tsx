@@ -1,14 +1,15 @@
 "use client";
 
-import type { GoogleFont, RatioKey, StepOverrides, ComputedStep } from "@/lib/types";
+import type { GoogleFont, RatioKey, StepOverrides, ComputedStep, FontSelection, FontFamilies } from "@/lib/types";
 import { FontSelector } from "./font-selector";
-import { FontPreview } from "./font-preview";
+import { FontPairPreview } from "./font-preview";
 import { ScaleControls } from "./scale-controls";
 import { StepTuner } from "./step-tuner";
 
 interface ControlsPanelProps {
-  selectedFont: GoogleFont;
-  onFontChange: (font: GoogleFont) => void;
+  fonts: FontSelection;
+  onFontsChange: (fonts: FontSelection) => void;
+  fontFamilies: FontFamilies;
   baseSize: number;
   onBaseSizeChange: (size: number) => void;
   ratioKey: RatioKey;
@@ -21,8 +22,9 @@ interface ControlsPanelProps {
 }
 
 export function ControlsPanel({
-  selectedFont,
-  onFontChange,
+  fonts,
+  onFontsChange,
+  fontFamilies,
   baseSize,
   onBaseSizeChange,
   ratioKey,
@@ -33,6 +35,10 @@ export function ControlsPanel({
   onStepOverridesChange,
   computedScale,
 }: ControlsPanelProps) {
+  const updateFont = (role: keyof FontSelection) => (font: GoogleFont) => {
+    onFontsChange({ ...fonts, [role]: font });
+  };
+
   return (
     <div className="flex flex-col">
       {/* Header / brand */}
@@ -56,9 +62,13 @@ export function ControlsPanel({
       {/* Section: Font */}
       <div className="px-6 py-5 border-b border-[var(--border)]">
         <SectionLabel>Typeface</SectionLabel>
-        <div className="mt-3 flex flex-col gap-4">
-          <FontSelector selectedFont={selectedFont} onFontChange={onFontChange} />
-          <FontPreview fontFamily={selectedFont.family} />
+        <div className="mt-3 flex flex-col gap-2">
+          <FontSelector selectedFont={fonts.body} onFontChange={updateFont("body")} label="Body" />
+          <FontSelector selectedFont={fonts.heading} onFontChange={updateFont("heading")} label="Heading" />
+          <FontSelector selectedFont={fonts.mono} onFontChange={updateFont("mono")} label="Mono" filterCategory="mono" />
+          <div className="mt-2">
+            <FontPairPreview fontFamilies={fontFamilies} />
+          </div>
         </div>
       </div>
 

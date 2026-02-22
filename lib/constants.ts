@@ -1,4 +1,4 @@
-import type { ScaleStepDef, RatioPreset, StepOverrides } from "./types";
+import type { ScaleStepDef, RatioPreset, StepOverrides, FontRole } from "./types";
 
 export const SCALE_STEPS: ScaleStepDef[] = [
   { name: "caption", twClass: "xs", power: -2 },
@@ -38,6 +38,19 @@ export const DEFAULT_STEP_OVERRIDES: StepOverrides = {
   display: { weight: 800, lineHeight: 1.05, letterSpacing: -0.03 },
   "display-lg": { weight: 800, lineHeight: 1.0, letterSpacing: -0.03 },
 };
+
+const HEADING_STEPS = new Set([
+  "heading-sm",
+  "heading",
+  "heading-lg",
+  "display-sm",
+  "display",
+  "display-lg",
+]);
+
+export function getFontRoleForStep(stepName: string): FontRole {
+  return HEADING_STEPS.has(stepName) ? "heading" : "body";
+}
 
 export const SHADCN_COMPONENT_MAP: Record<string, string> = {
   "Badge": "caption",

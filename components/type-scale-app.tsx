@@ -1,9 +1,9 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import type { RatioKey, StepOverrides } from "@/lib/types";
+import type { RatioKey, StepOverrides, FontSelection, FontFamilies } from "@/lib/types";
 import { RATIO_PRESETS, DEFAULT_STEP_OVERRIDES } from "@/lib/constants";
-import { GOOGLE_FONTS } from "@/lib/fonts";
+import { DEFAULT_FONT_SELECTION, buildFontFamilyCSS } from "@/lib/fonts";
 import { computeScale } from "@/lib/scale";
 import { generateConfig } from "@/lib/generate-config";
 import { generatePrompt } from "@/lib/generate-prompt";
@@ -14,7 +14,7 @@ import { OutputPanel } from "@/components/output/output-panel";
 import { Dialog } from "@/components/ui/dialog";
 
 export function TypeScaleApp() {
-  const [selectedFont, setSelectedFont] = useState(GOOGLE_FONTS[0]);
+  const [fonts, setFonts] = useState<FontSelection>(DEFAULT_FONT_SELECTION);
   const [baseSize, setBaseSize] = useState(16);
   const [ratioKey, setRatioKey] = useState<RatioKey>("majorSecond");
   const [snapTo4px, setSnapTo4px] = useState(false);
@@ -25,7 +25,18 @@ export function TypeScaleApp() {
   const [configAdded, setConfigAdded] = useState(false);
   const [exportOpen, setExportOpen] = useState(false);
 
-  useGoogleFont(selectedFont.family, selectedFont.weights);
+  useGoogleFont(fonts.body.family, fonts.body.weights);
+  useGoogleFont(fonts.heading.family, fonts.heading.weights);
+  useGoogleFont(fonts.mono.family, fonts.mono.weights);
+
+  const fontFamilies = useMemo<FontFamilies>(
+    () => ({
+      body: buildFontFamilyCSS(fonts.body),
+      heading: buildFontFamilyCSS(fonts.heading),
+      mono: buildFontFamilyCSS(fonts.mono),
+    }),
+    [fonts]
+  );
 
   const ratio = useMemo(
     () => RATIO_PRESETS.find((r) => r.key === ratioKey)?.value ?? 1.125,
@@ -38,13 +49,13 @@ export function TypeScaleApp() {
   );
 
   const themeSnippet = useMemo(
-    () => generateConfig(computedScale, selectedFont.family, selectedFont.category),
-    [computedScale, selectedFont.family, selectedFont.category]
+    () => generateConfig(computedScale, fonts),
+    [computedScale, fonts]
   );
 
   const promptText = useMemo(
-    () => generatePrompt(computedScale, selectedFont.family, configAdded),
-    [computedScale, selectedFont.family, configAdded]
+    () => generatePrompt(computedScale, fonts, configAdded),
+    [computedScale, fonts, configAdded]
   );
 
   return (
@@ -53,8 +64,9 @@ export function TypeScaleApp() {
       <div className="animate-fade-in-up row-start-1 col-start-1 overflow-y-auto border-r border-[var(--border)] bg-[var(--surface-1)]"
            style={{ animationDelay: "0ms" }}>
         <ControlsPanel
-          selectedFont={selectedFont}
-          onFontChange={setSelectedFont}
+          fonts={fonts}
+          onFontsChange={setFonts}
+          fontFamilies={fontFamilies}
           baseSize={baseSize}
           onBaseSizeChange={setBaseSize}
           ratioKey={ratioKey}
@@ -72,7 +84,7 @@ export function TypeScaleApp() {
            style={{ animationDelay: "80ms" }}>
         <PreviewPanel
           computedScale={computedScale}
-          fontFamily={selectedFont.family}
+          fontFamilies={fontFamilies}
           previewTab={previewTab}
           onPreviewTabChange={setPreviewTab}
           onExportClick={() => setExportOpen(true)}

@@ -1,4 +1,4 @@
-import type { GoogleFont } from "./types";
+import type { GoogleFont, FontCategory, FontSelection } from "./types";
 
 export const GOOGLE_FONTS: GoogleFont[] = [
   // Sans Serif
@@ -38,6 +38,22 @@ export const GOOGLE_FONTS: GoogleFont[] = [
   { family: "IBM Plex Mono", category: "mono", weights: [100, 200, 300, 400, 500, 600, 700] },
   { family: "Space Mono", category: "mono", weights: [400, 700] },
 ];
+
+const FALLBACKS: Record<FontCategory, string> = {
+  "sans-serif": "ui-sans-serif, system-ui, sans-serif",
+  serif: "ui-serif, Georgia, serif",
+  mono: "ui-monospace, SFMono-Regular, monospace",
+};
+
+export function buildFontFamilyCSS(font: GoogleFont): string {
+  return `"${font.family}", ${FALLBACKS[font.category]}`;
+}
+
+export const DEFAULT_FONT_SELECTION: FontSelection = {
+  body: GOOGLE_FONTS.find((f) => f.family === "Inter")!,
+  heading: GOOGLE_FONTS.find((f) => f.family === "Inter")!,
+  mono: GOOGLE_FONTS.find((f) => f.family === "JetBrains Mono")!,
+};
 
 export function buildGoogleFontsUrl(family: string, weights: number[]): string {
   const encoded = family.replace(/ /g, "+");

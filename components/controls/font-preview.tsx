@@ -1,70 +1,42 @@
 "use client";
 
-interface FontPreviewProps {
-  fontFamily: string;
+import type { FontFamilies } from "@/lib/types";
+
+interface FontPairPreviewProps {
+  fontFamilies: FontFamilies;
 }
 
-export function FontPreview({ fontFamily }: FontPreviewProps) {
+export function FontPairPreview({ fontFamilies }: FontPairPreviewProps) {
   return (
     <div className="relative overflow-hidden rounded-lg bg-[var(--surface-0)] border border-[var(--border)]">
       {/* Warm gradient glow */}
       <div className="absolute inset-0 bg-gradient-to-br from-[var(--amber-glow)] via-transparent to-transparent" />
 
       <div className="relative p-5">
-        {/* Large specimen */}
-        <div className="flex items-baseline gap-3">
-          <p
-            className="text-[56px] leading-[1] tracking-tight text-[var(--foreground)]"
-            style={{ fontFamily }}
-          >
-            Aa
-          </p>
-          <p
-            className="text-[32px] leading-[1] tracking-tight text-[var(--foreground)]/30"
-            style={{ fontFamily }}
-          >
-            Bb
-          </p>
-        </div>
+        {/* Heading specimen */}
+        <p
+          className="text-[32px] leading-[1.1] tracking-tight text-[var(--foreground)]"
+          style={{ fontFamily: fontFamilies.heading }}
+        >
+          Heading
+        </p>
 
-        {/* Weight samples */}
-        <div className="mt-3 flex gap-4" style={{ fontFamily }}>
-          {[
-            { label: "Light", weight: 300 },
-            { label: "Regular", weight: 400 },
-            { label: "Medium", weight: 500 },
-            { label: "Bold", weight: 700 },
-          ].map((w) => (
-            <span
-              key={w.label}
-              className="text-xs text-[var(--muted-foreground)]"
-              style={{ fontWeight: w.weight }}
-            >
-              {w.label}
-            </span>
-          ))}
-        </div>
+        {/* Body specimen */}
+        <p
+          className="mt-2 text-sm leading-relaxed text-[var(--muted-foreground)]"
+          style={{ fontFamily: fontFamilies.body }}
+        >
+          Body text that pairs with the heading above to form a cohesive type system.
+        </p>
 
-        {/* Character set */}
+        {/* Mono specimen */}
         <div className="mt-3 border-t border-[var(--border)] pt-3">
-          <p
-            className="text-[10px] text-[var(--muted-foreground)]/60 leading-relaxed tracking-wide font-mono"
-            style={{ fontFamily }}
+          <code
+            className="text-[11px] text-[var(--amber-dim)] bg-[var(--surface-2)] px-1.5 py-0.5 rounded"
+            style={{ fontFamily: fontFamilies.mono }}
           >
-            ABCDEFGHIJKLMNOPQRSTUVWXYZ
-          </p>
-          <p
-            className="text-[10px] text-[var(--muted-foreground)]/60 leading-relaxed tracking-wide font-mono"
-            style={{ fontFamily }}
-          >
-            abcdefghijklmnopqrstuvwxyz
-          </p>
-          <p
-            className="text-[10px] text-[var(--muted-foreground)]/60 leading-relaxed tracking-wide font-mono"
-            style={{ fontFamily }}
-          >
-            0123456789 !@#$%&amp;*()
-          </p>
+            const scale = 1.125;
+          </code>
         </div>
       </div>
     </div>

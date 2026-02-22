@@ -1,4 +1,17 @@
 export type FontCategory = "sans-serif" | "serif" | "mono";
+export type FontRole = "body" | "heading" | "mono";
+
+export interface FontSelection {
+  body: GoogleFont;
+  heading: GoogleFont;
+  mono: GoogleFont;
+}
+
+export interface FontFamilies {
+  body: string;
+  heading: string;
+  mono: string;
+}
 
 export interface GoogleFont {
   family: string;

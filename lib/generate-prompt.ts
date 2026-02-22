@@ -1,15 +1,15 @@
-import type { ComputedStep } from "./types";
-import { SHADCN_COMPONENT_MAP } from "./constants";
+import type { ComputedStep, FontSelection } from "./types";
+import { SHADCN_COMPONENT_MAP, getFontRoleForStep } from "./constants";
 
 export function generatePrompt(
   steps: ComputedStep[],
-  fontFamily: string,
+  fonts: FontSelection,
   configAdded: boolean
 ): string {
   const scaleTable = steps
     .map(
       (s) =>
-        `| ${s.name.padEnd(12)} | text-${s.twClass.padEnd(4)} | ${String(s.sizePx).padStart(6)}px | ${String(s.sizeRem).padStart(7)}rem | ${String(s.weight).padStart(3)} | ${String(s.lineHeight).padStart(4)} | ${s.letterSpacing === 0 ? "     0" : String(s.letterSpacing).padStart(6)}em |`
+        `| ${s.name.padEnd(12)} | text-${s.twClass.padEnd(4)} | ${String(s.sizePx).padStart(6)}px | ${String(s.sizeRem).padStart(7)}rem | ${String(s.weight).padStart(3)} | ${String(s.lineHeight).padStart(4)} | ${s.letterSpacing === 0 ? "     0" : String(s.letterSpacing).padStart(6)}em | ${getFontRoleForStep(s.name).padEnd(7)} |`
     )
     .join("\n");
 
@@ -27,15 +27,19 @@ export function generatePrompt(
 
   return `# Type Scale System
 
-## Font
-Font family: ${fontFamily}
+## Fonts
+- Body font (caption → subheading): ${fonts.body.family}
+- Heading font (heading-sm → display-lg): ${fonts.heading.family}
+- Monospace font (code elements): ${fonts.mono.family}
+
+Use \`font-body\` for body steps, \`font-heading\` for heading steps, and \`font-mono\` for code.
 
 ## ${configSection}
 
 ## Scale
 
-| Step         | Class     |   Size px |    Size rem | Wt  |  LH | Spacing |
-|--------------|-----------|-----------|-------------|-----|-----|---------|
+| Step         | Class     |   Size px |    Size rem | Wt  |  LH | Spacing | Role    |
+|--------------|-----------|-----------|-------------|-----|-----|---------|---------|
 ${scaleTable}
 
 ## ShadCN Component Mapping
@@ -50,5 +54,7 @@ ${componentMapping}
 - Body text (body-sm, body) should use weights 400–500 for readability
 - Headings (heading-sm through display-lg) use heavier weights and tighter line-heights
 - Negative letter-spacing on headings improves visual density at large sizes
-- Positive letter-spacing on captions/footnotes improves readability at small sizes`;
+- Positive letter-spacing on captions/footnotes improves readability at small sizes
+- Apply \`font-body\` to body-role steps and \`font-heading\` to heading-role steps
+- Use \`font-mono\` for code blocks, inline code, and technical content`;
 }
